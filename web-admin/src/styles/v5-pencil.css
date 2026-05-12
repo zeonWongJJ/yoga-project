@@ -1,0 +1,544 @@
+/* 🌸 太太之光 V5 Pencil 全局设计系统 🌸 */
+
+:root {
+  --v5-orange: #EF8D65;
+  --v5-orange-soft: #FEF4F0;
+  --v5-bg-cream: #FCFAF7;
+  --v5-text-main: #332D2B;
+  --v5-text-light: #7A7471;
+  --v5-text-muted: #B5B0AE;
+  --v5-card-bg: #FFFFFF;
+  --v5-shadow: 0 10px 40px rgba(239, 141, 101, 0.05);
+}
+
+/* 1. 全局卡片基类 */
+.v5-card {
+  background: var(--v5-card-bg);
+  border-radius: 32px;
+  border: 1px solid rgba(240, 238, 235, 0.8);
+  box-shadow: var(--v5-shadow);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+.v5-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(239, 141, 101, 0.2);
+  box-shadow: 0 15px 50px rgba(239, 141, 101, 0.1);
+}
+
+/* 2. 页面标题系统 */
+.v5-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.v5-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--v5-text-main);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.v5-subtitle {
+  font-size: 14px;
+  color: var(--v5-text-light);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* 3. 输入框与筛选器美化 */
+.v5-input :deep(.el-input__wrapper) {
+  background: #FDF6F2 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 8px 16px !important;
+}
+
+/* 4. 按钮系统 */
+.v5-button-primary {
+  background: var(--v5-orange) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  height: 48px !important;
+  font-weight: 800 !important;
+  color: #FFF !important;
+  box-shadow: 0 8px 20px rgba(239, 141, 101, 0.3) !important;
+}
+
+.v5-button-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* 5. 状态标签 */
+.v5-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .el-dialog {
+    --el-dialog-width: calc(100vw - 24px) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 12px auto !important;
+    border-radius: 24px !important;
+  }
+
+  .el-dialog.is-align-center {
+    margin: 12px auto !important;
+  }
+
+  .el-dialog__body {
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    padding: 16px 18px !important;
+  }
+
+  .el-dialog__header,
+  .el-dialog__footer {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .el-message-box {
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  .el-form--inline {
+    display: block !important;
+  }
+
+  .el-form--inline .el-form-item,
+  .el-form-item {
+    width: 100%;
+  }
+
+  .el-row {
+    display: block !important;
+  }
+
+  .el-col {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+  }
+
+  .el-table {
+    min-width: 720px;
+  }
+
+  .el-table__inner-wrapper,
+  .el-table__body-wrapper,
+  .el-table__header-wrapper {
+    overflow-x: auto !important;
+  }
+
+  .el-pagination {
+    white-space: normal;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .el-date-editor,
+  .el-select,
+  .el-input,
+  .el-input-number {
+    width: 100% !important;
+  }
+
+  .v6-compact-header,
+  .v6-header,
+  .v6-header-flex,
+  .v5-page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .h-right,
+  .v6-header-flex > .el-button,
+  .v5-page-header > * {
+    width: 100%;
+  }
+
+  .h-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .v6-title,
+  .v6-page-title,
+  .v5-title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+  }
+
+  .v6-header-tip,
+  .v6-page-subtitle,
+  .v6-desc,
+  .v5-subtitle {
+    font-size: 12px !important;
+  }
+
+  .glass-card,
+  .glass-panel,
+  .v5-card {
+    border-radius: 20px !important;
+  }
+
+  .v5-card:hover,
+  .glass-card:hover,
+  .stats-card-v6:hover,
+  .v6-asset-card:hover {
+    transform: none !important;
+  }
+
+  .appointment-container,
+  .bookings-container,
+  .visitors-container,
+  .member-edit-container,
+  .card-edit-container,
+  .course-edit-container,
+  .dynamics-edit-v6,
+  .v6-member-profile-v2,
+  .v6-agreements-premium,
+  .v6-template-manager,
+  .practice-management,
+  .mall-management,
+  .platform-dashboard,
+  .platform-container,
+  .v6-page-container,
+  .staff-edit-page,
+  .member-card-detail-container,
+  .platform-stores,
+  .platform-applications {
+    padding: 16px 12px 32px !important;
+    min-height: auto !important;
+    max-width: none !important;
+  }
+
+  .page-header-v2,
+  .edit-header,
+  .v5-header-action-bar,
+  .v6-header-compact,
+  .v6-page-header,
+  .v6-action-bar,
+  .v6-header-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .page-header,
+  .header-section {
+    margin-bottom: 18px !important;
+  }
+
+  .page-header-v2 .header-left,
+  .page-header-v2 .header-right,
+  .edit-header .left,
+  .edit-header .right,
+  .v6-header-compact .h-left,
+  .v6-header-compact .h-right,
+  .v6-page-header .header-right,
+  .v6-action-bar .bar-right,
+  .v6-header-actions .header-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .header-actions,
+  .right-tools,
+  .v6-header-actions .right,
+  .v6-header-actions > .right {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .page-header-v2 .header-right .el-button,
+  .edit-header .right .el-button,
+  .v6-header-compact .h-right .el-button,
+  .v5-header-action-bar .el-button,
+  .v6-action-bar .bar-right .el-button {
+    flex: 1 1 140px;
+    margin-left: 0 !important;
+  }
+
+  .header-actions .el-button,
+  .right-tools .el-button,
+  .v6-header-actions .right .el-button,
+  .v6-header-actions > .right .el-button {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .title-v3,
+  .page-title,
+  .v6-page-title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+  }
+
+  .v6-page-title small {
+    display: block;
+    margin: 4px 0 0 !important;
+  }
+
+  .stats-grid-v6,
+  .v6-stats-board,
+  .v6-stats-banner,
+  .v6-kpi-grid,
+  .v6-ranking-grid,
+  .v6-profile-grid,
+  .detail-grid,
+  .v6-edit-layout,
+  .edit-main-layout,
+  .v6-workbench-layout {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .main-content-v6,
+  .apps-grid,
+  .v6-list-stage,
+  .v6-content-card {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .stats-card-v6,
+  .stats-item,
+  .v6-stat-card,
+  .kpi-card {
+    height: auto !important;
+    min-height: 96px;
+    padding: 18px !important;
+    border-radius: 20px !important;
+  }
+
+  .main-form-content,
+  .form-pane,
+  .v6-side-card,
+  .v6-side-card,
+  .tab-body-card,
+  .v6-panel-left,
+  .v6-panel-right,
+  .media-uploader-box,
+  .v6-side-card,
+  .v6-card,
+  .query-workspace {
+    border-radius: 20px !important;
+    padding: 18px !important;
+  }
+
+  .section-card,
+  .avatar-card,
+  .sidebar-card,
+  .info-section,
+  .tabs-section,
+  .member-mini-profile,
+  .v6-compact-item,
+  .v6-table-card,
+  .chart-card,
+  .stat-card {
+    border-radius: 20px !important;
+    padding: 18px !important;
+  }
+
+  .side-sticky-box,
+  .media-uploader-box {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .side-panel,
+  .media-pane,
+  .v6-main-detail {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .item-main,
+  .v6-agreement-row,
+  .col-actions,
+  .prod-footer,
+  .trend-bar-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .item-meta,
+  .col-member,
+  .col-status,
+  .col-actions {
+    width: 100% !important;
+    padding: 0 !important;
+    border-left: 0 !important;
+    text-align: left !important;
+  }
+
+  .col-agreement {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .v-line,
+  .col-actions .el-divider {
+    display: none !important;
+  }
+
+  .info-top,
+  .group-header,
+  .m-header,
+  .prod-footer {
+    flex-wrap: wrap !important;
+  }
+
+  .access-header-v4,
+  .v6-filter-strip,
+  .filter-inputs,
+  .flex-grid,
+  .placeholder-grid,
+  .today-stats,
+  .mall-categories,
+  .header-right,
+  .bar-right,
+  .role-tags,
+  .v6-checkbox-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .mall-categories {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .cat-tag {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .placeholder-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .query-workspace,
+  .glass-card,
+  .v6-table,
+  .v6-modern-table,
+  .v6-premium-table {
+    overflow-x: auto !important;
+  }
+
+  .v6-workspace-tabs :is(.el-tabs__header),
+  .v6-standard-tabs :is(.el-tabs__header),
+  .v6-tabs-premium :is(.el-tabs__header) {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  .v6-workspace-tabs :is(.el-tabs__nav-wrap),
+  .v6-standard-tabs :is(.el-tabs__nav-wrap),
+  .v6-tabs-premium :is(.el-tabs__nav-wrap) {
+    min-width: max-content;
+  }
+
+  .card-grouped-scroller {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .v6-mini-grid,
+  .v6-cards-scroller,
+  .v6-templates-grid,
+  .v6-course-matrix,
+  .v6-staff-matrix,
+  .visitor-cards,
+  .v5-property-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .visual-card-wrapper {
+    height: auto !important;
+    min-height: 170px;
+    border-radius: 22px !important;
+  }
+
+  .avatar-wrapper {
+    width: 132px !important;
+    height: 132px !important;
+    border-radius: 28px !important;
+  }
+
+  .prod-image {
+    height: 180px !important;
+  }
+
+  .trend-bar-row .date,
+  .trend-bar-row .amt {
+    width: auto !important;
+    text-align: left !important;
+  }
+
+  .v6-filter-strip,
+  .v6-workspace-tabs .el-tabs__header {
+    padding: 16px !important;
+  }
+
+  .v6-search-pill,
+  .v6-search-input,
+  .v6-input-mid,
+  .v6-select,
+  .date-picker-v2,
+  .status-select,
+  .compact-picker {
+    width: 100% !important;
+  }
+
+  .v6-pagination-footer,
+  .v6-footer-pagination {
+    justify-content: center !important;
+    padding: 16px 0 !important;
+    overflow-x: auto;
+  }
+
+  .el-upload--picture-card,
+  .el-upload-list--picture-card .el-upload-list__item {
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  .el-tabs__item {
+    padding: 0 16px !important;
+  }
+}

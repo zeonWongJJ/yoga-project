@@ -1,0 +1,25 @@
+{
+  "name": "taitai-light-admin",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "animate.css": "^4.1.1",
+    "axios": "^1.15.0",
+    "echarts": "^6.0.0",
+    "element-plus": "^2.13.6",
+    "moment": "^2.30.1",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.32",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9"
+  }
+}

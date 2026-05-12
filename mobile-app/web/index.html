@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <title>太太之光 V6 Ultimate</title>
+  <style>
+    * { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }
+    body { background-color: #FCFAF7; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <script src="flutter.js" onload="_flutter.loader.loadEntrypoint({
+    serviceWorker: {
+      serviceWorkerVersion: null
+    },
+    onEntrypointLoaded: function(engineInitializer) {
+      engineInitializer.initializeEngine().then(function(appRunner) {
+        appRunner.runApp();
+      });
+    }
+  });"></script>
+</body>
+</html>
